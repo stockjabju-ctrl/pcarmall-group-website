@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LISTA 엔진오일</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/sub.css">
+  <style>
+    .lista-mission-block {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      margin-bottom: 60px;
+    }
+    .lmb-left h3 {
+      font-family: 'Bebas Neue'; font-size: 56px; letter-spacing: 2px; line-height: 1;
+      color: var(--text); margin-bottom: 20px;
+    }
+    .lmb-left h3 span { color: var(--blue); }
+    .lmb-left p {
+      font-size: 14px; font-weight: 300;
+      color: var(--text3); line-height: 1.9; margin-bottom: 14px;
+    }
+    .lmb-right {
+      background: var(--bg);
+      padding: 40px 36px;
+    }
+    .lmb-right .vision-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lmb-right .vision-item:last-child { border-bottom: none; }
+    .vision-item h5 {
+      font-size: 13px; font-weight: 700;
+      color: var(--blue); letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .vision-item p {
+      font-size: 13px; font-weight: 300;
+      color: var(--text3); line-height: 1.7;
+    }
+    .lineup-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .lineup-card {
+      background: var(--bg);
+      padding: 32px 28px;
+      border-top: 3px solid var(--border);
+      transition: background .2s;
+    }
+    .lineup-card:hover { background: var(--bg2); }
+    .lineup-card.blue { border-top-color: #2a6db5; }
+    .lineup-card.red  { border-top-color: #c8281e; }
+    .lineup-card.gold { border-top-color: #b8963e; }
+    .lineup-card.orange { border-top-color: #c94e1a; }
+    .lineup-card.teal { border-top-color: #2a8b7a; }
+    .lc-series {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .lineup-card.blue .lc-series  { color: #2a6db5; }
+    .lineup-card.red  .lc-series  { color: #c8281e; }
+    .lineup-card.gold .lc-series  { color: #b8963e; }
+    .lineup-card.orange .lc-series{ color: #c94e1a; }
+    .lineup-card.teal .lc-series  { color: #2a8b7a; }
+    .lc-name {
+      font-size: 22px; font-weight: 700;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .lc-grade {
+      font-size: 11px; color: var(--text4);
+      margin-bottom: 14px; font-weight: 500;
+    }
+    .lc-desc {
+      font-size: 12px; font-weight: 300;
+      color: var(--text3); line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .lc-base {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text4);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .lab-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+    }
+    .lab-card {
+      background: var(--bg);
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .lab-icon {
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .lab-card h5 {
+      font-size: 16px; font-weight: 700;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .lab-card p {
+      font-size: 13px; font-weight: 300;
+      color: var(--text3); line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="util-bar">
+  <div class="inner">
+    <ul class="util-left"><li><a href="../sitemap.html">사이트맵</a></li><li><a href="../contact.html">문의하기</a></li><li><a href="../b2b.html">B2B 납품</a></li></ul>
+    <ul class="util-right"><li><a href="https://www.instagram.com/pcarmall_official/" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/c/pcarmall" target="_blank">YouTube</a></li><li class="divider"></li><li><a href="https://pcarmall.com" target="_blank" class="util-shop">쇼핑몰 바로가기 →</a></li></ul>
+  </div>
+</div>
+
+<header id="header">
+  <div class="header-inner inner">
+    <h1 class="logo"><a href="../../index.html"><span class="logo-mark">PC</span><span class="logo-text">PICA<em>MALL</em></span></a></h1>
+    <nav id="gnb">
+      <ul class="gnb-list">
+        <li class="gnb-item has-sub"><a href="../company/overview.html" class="gnb-link">그룹 소개</a></li>
+        <li class="gnb-item has-sub active"><a href="pcarmall.html" class="gnb-link">브랜드</a></li>
+        <li class="gnb-item has-sub"><a href="../product/index.html" class="gnb-link">제품 정보</a></li>
+        <li class="gnb-item has-sub"><a href="../knowledge/index.html" class="gnb-link">윤활유 지식</a></li>
+        <li class="gnb-item has-sub"><a href="../news/index.html" class="gnb-link">뉴스룸</a></li>
+        <li class="gnb-item"><a href="../b2b.html" class="gnb-link gnb-cta">B2B 납품</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools"><button class="btn-search" id="btnSearch" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></div>
+  </div>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#0a1628 0%,#0d2040 100%);">
+  <div class="inner">
+    <div class="breadcrumb"><a href="../../index.html">HOME</a><span>›</span><span>브랜드</span><span>›</span><span class="current">LISTA 엔진오일</span></div>
+    <h2 class="page-title">LISTA Engine Oil</h2>
+    <p class="page-desc">Liquid Specialized Tribology Agency — 과학이 증명하는 프리미엄 엔진오일</p>
+  </div>
+</section>
+
+<div class="sub-nav">
+  <div class="inner">
+    <ul class="sub-nav-list">
+      <li class="active"><a href="lista.html">브랜드 소개</a></li>
+      <li><a href="lista-product.html">제품 라인업</a></li>
+      <li><a href="lista-lab.html">리스타 연구소</a></li>
+      <li><a href="lista-analysis.html">오일 분석 서비스</a></li>
+      <li><a href="lista-partners.html">오프라인 파트너</a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="sub-content">
+  <div class="inner">
+
+    <section class="content-section">
+      <div class="lista-mission-block">
+        <div class="lmb-left">
+          <p class="sec-label">About LISTA</p>
+          <h3>우리는<br><span>과학을</span><br>믿습니다</h3>
+          <p>리스타(LiSTA, Liquid Specialized Tribology Agency)는 불투명한 정보와 입소문에 의존해 온 자동차 케미컬 시장의 불합리한 관행을 깨고, 투명하고 과학적인 기준을 세우기 위해 설립됐습니다.</p>
+          <p>검증된 과학적 분석과 차별화된 기술력을 바탕으로 세상에 없던 제품과 서비스를 만드는 것, 그것이 리스타의 목표입니다.</p>
+          <div style="margin-top:24px;display:flex;gap:12px;">
+            <a href="https://lista.kr" target="_blank" class="btn-solid-blue">공식 사이트 방문</a>
+            <a href="lista-product.html" class="btn-outline-dark">제품 라인업 보기</a>
+          </div>
+        </div>
+        <div class="lmb-right">
+          <div class="vision-item">
+            <h5>Our Mission</h5>
+            <p>불합리한 관행을 깨고 투명한 자동차 케미컬 시장을 만들기 위해 설립됐습니다. 검증된 과학적 분석과 차별화된 기술력을 바탕으로 세상에 없던 제품과 서비스를 만듭니다.</p>
+          </div>
+          <div class="vision-item">
+            <h5>Our Vision</h5>
+            <p>누구나 과학적, 객관적 정보를 바탕으로 판단할 수 있는 세상을 꿈꿉니다. 우리는 제품이 아닌 기술을 만들고, 직감이 아닌 과학을 믿습니다.</p>
+          </div>
+          <div class="vision-item">
+            <h5>LiSTA Lab</h5>
+            <p>국내 최고의 전문 인력과 체계화된 설비를 바탕으로 윤활유 연구·개발·분석 업무를 수행합니다. 국제 표준 규격을 준수합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="cs-head">
+        <p class="sec-label">Product Lineup</p>
+        <h3 class="cs-title">제품 라인업</h3>
+      </div>
+      <div class="lineup-grid">
+        <div class="lineup-card blue">
+          <p class="lc-series">Metallocene Series</p>
+          <h4 class="lc-name">메탈로센</h4>
+          <p class="lc-grade">0W-20 / 0W-30 / 5W-20 / 5W-30 / 5W-40 / 0W-40</p>
+          <p class="lc-desc">국내 최초 mPAO 기반 4·5기유 프리미엄 엔진오일. FE(연비형), GT(고출력형), ES(범용형), C3/C4(디젤형) 4가지 서브 시리즈. MB, BMW, VW, GM Dexos 등 주요 제조사 규격 충족.</p>
+          <div class="lc-base">Group IV (mPAO) + Group V</div>
+        </div>
+        <div class="lineup-card red">
+          <p class="lc-series">Racing Series</p>
+          <h4 class="lc-name">레이싱</h4>
+          <p class="lc-grade">5W-50</p>
+          <p class="lc-desc">고출력 차량 전용. mPAO 기반 극압첨가제 및 마찰 저감제 최적 배합. 고출력 환경에서도 윤활성과 점도 안정성 유지. API SP, ACEA A3/B4, Porsche A40, Dexos R.</p>
+          <div class="lc-base">Group IV (mPAO) + Group V</div>
+        </div>
+        <div class="lineup-card gold">
+          <p class="lc-series">Super Normal Series</p>
+          <h4 class="lc-name">슈퍼노멀</h4>
+          <p class="lc-grade">0W-20 / 5W-30 FE / 5W-30 ES</p>
+          <p class="lc-desc">최초의 EPO 베이스 엔진오일. Group III+ Group V 기유 기반. API SP-RC, ILSAC GF-6A 공식 승인. 합리적인 가격으로 프리미엄 성능 경험 가능.</p>
+          <div class="lc-base">Group III+ + Group V (EPO)</div>
+        </div>
+        <div class="lineup-card orange">
+          <p class="lc-series">Moto Rocket Series</p>
+          <h4 class="lc-name">모토로켓</h4>
+          <p class="lc-grade">10W-40 MA2</p>
+          <p class="lc-desc">mPAO 베이스 바이크 전용 엔진오일. JASO MA2 규격 대응. 습식 클러치 장착 바이크 최적화. 고RPM 환경에서도 탁월한 유막 유지.</p>
+          <div class="lc-base">Group IV (mPAO) + Group V</div>
+        </div>
+        <div class="lineup-card teal" style="grid-column: span 2;">
+          <p class="lc-series">LiSTA Lab — Analysis Service</p>
+          <h4 class="lc-name">오일 분석 서비스</h4>
+          <p class="lc-grade">V.O.A. (신유 분석) · U.O.A. (사용유 분석) · 솔루션 컨설팅</p>
+          <p class="lc-desc">국내 최고의 전문 인력과 체계화된 설비를 바탕으로 윤활유 연구·개발·분석 업무를 수행합니다. 국제 표준 규격을 준수하는 시험 방식으로 신유, 사용유 등 엔진오일과 다양한 케미컬의 분석 서비스를 제공하며, 고도화된 데이터 기반의 케미컬 산업을 선도합니다.</p>
+          <div class="lc-base">국제 표준 규격 준수 · 전문 인력 운영</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="cs-head">
+        <p class="sec-label">LiSTA Lab</p>
+        <h3 class="cs-title">리스타 연구소</h3>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-card">
+          <div class="lab-icon">🔬</div>
+          <h5>제품 개발</h5>
+          <p>국내 최고의 전문 인력이 과학적인 연구와 분석을 바탕으로 엔진오일·첨가제·파츠클리너 및 워셔액 등 다양한 고품질 케미컬 완제품을 개발·유통합니다.</p>
+        </div>
+        <div class="lab-card">
+          <div class="lab-icon">📊</div>
+          <h5>윤활유 분석</h5>
+          <p>국제 표준을 준수하는 시험 방식으로 신유(V.O.A.), 사용유(U.O.A.) 등 엔진오일과 다양한 케미컬의 분석 서비스를 제공합니다.</p>
+        </div>
+        <div class="lab-card">
+          <div class="lab-icon">💡</div>
+          <h5>솔루션 컨설팅</h5>
+          <p>엔진오일 등 각종 윤활유 개발·운용 관련 솔루션을 필요로 하는 기업체 및 기관을 위한 전문 솔루션 컨설팅을 진행합니다.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="footer">
+  <div class="footer-top"><div class="inner"><div class="footer-nav-wrap">
+    <div class="fnav-col"><strong>그룹 소개</strong><ul><li><a href="../company/overview.html">그룹 개요</a></li><li><a href="../company/history.html">연혁</a></li></ul></div>
+    <div class="fnav-col"><strong>브랜드</strong><ul><li><a href="pcarmall.html">피카몰</a></li><li><a href="lista.html">LISTA</a></li><li><a href="dow.html">DOW</a></li><li><a href="circuit.html">서킷스토리</a></li></ul></div>
+    <div class="fnav-col"><strong>제품 정보</strong><ul><li><a href="../product/metallocene.html">메탈로센</a></li><li><a href="../product/racing.html">레이싱</a></li><li><a href="../product/motorocket.html">모토로켓</a></li></ul></div>
+    <div class="fnav-col"><strong>고객지원</strong><ul><li><a href="../support/faq.html">FAQ</a></li><li><a href="../contact.html">문의하기</a></li><li><a href="../b2b.html">B2B 납품</a></li></ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="inner"><div class="footer-bottom-inner">
+    <div class="footer-info">
+      <div class="footer-logo-wrap"><span class="footer-logo-mark">PC</span><span class="footer-logo-text">PICAMALL</span></div>
+      <address><span>서울특별시 중랑구 신내로12길 27 (신내동)</span><span>TEL: 02-6212-9900</span><span>E-MAIL: lista@pcarmall.com</span></address>
+      <p class="copyright">© 2025 피카몰. All Rights Reserved.</p>
+    </div>
+    <div class="footer-right">
+      <ul class="footer-policy"><li><a href="#">개인정보처리방침</a></li><li><a href="#">이용약관</a></li></ul>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/pcarmall_official/" target="_blank" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.youtube.com/c/pcarmall" target="_blank" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+      </div>
+    </div>
+  </div></div></div>
+</footer>
+
+<button class="btn-top" id="btnTop" aria-label="맨 위로"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

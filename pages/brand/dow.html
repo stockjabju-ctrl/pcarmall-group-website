@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DOW 코리아 공식 대리점 — 피카몰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/sub.css">
+  <style>
+    :root {
+      --dow-red:    #cc0000;
+      --dow-red2:   #e60000;
+      --dow-dark:   #1a0000;
+      --dow-bg:     #fff5f5;
+    }
+
+    /* ── HERO ── */
+    .dow-hero {
+      background: linear-gradient(135deg, #1a0000 0%, #2e0000 40%, #1a0000 100%);
+      padding: 80px 0 72px;
+      position: relative; overflow: hidden;
+    }
+    .dow-hero::before {
+      content: 'DOW';
+      position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+      font-family: 'Bebas Neue'; font-size: 300px; line-height: 1;
+      color: rgba(255,255,255,0.025);
+      pointer-events: none; user-select: none;
+    }
+    .dow-hero .inner { position: relative; z-index: 2; }
+    .dow-hero .breadcrumb a,
+    .dow-hero .breadcrumb span { color: rgba(255,255,255,0.4); }
+    .dow-hero .breadcrumb .current { color: rgba(255,255,255,0.75); }
+
+    .dow-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(204,0,0,0.2);
+      border: 1px solid rgba(204,0,0,0.5);
+      padding: 7px 18px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: #ff8080; margin-bottom: 20px;
+    }
+    .dow-hero-title {
+      font-family: 'Bebas Neue';
+      font-size: clamp(48px, 7vw, 90px);
+      letter-spacing: 3px; line-height: 0.95;
+      color: white; margin-bottom: 16px;
+    }
+    .dow-hero-title .red { color: #ff4444; }
+    .dow-hero-sub {
+      font-size: 15px; font-weight: 300;
+      color: rgba(255,255,255,0.5); line-height: 1.8;
+      max-width: 580px; margin-bottom: 32px;
+    }
+    .dow-hero-note {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 20px;
+    }
+
+    /* ── 섹션 배경 ── */
+    .sec-white  { background: #fff; padding: 80px 0; }
+    .sec-light  { background: #fafafa; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 0; }
+    .sec-red-bg { background: var(--dow-bg); border-top: 1px solid #ffd0d0; border-bottom: 1px solid #ffd0d0; padding: 80px 0; }
+
+    /* ── 대리점 소개 ── */
+    .agency-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .agency-text h3 {
+      font-family: 'Bebas Neue'; font-size: 52px; letter-spacing: 2px; line-height: 1;
+      color: var(--text); margin-bottom: 24px;
+    }
+    .agency-text h3 span { color: var(--dow-red); }
+    .agency-text p {
+      font-size: 14px; font-weight: 300; color: var(--text3); line-height: 1.95; margin-bottom: 16px;
+    }
+    .agency-certs {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .agency-cert {
+      background: var(--bg); padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      border-left: 3px solid var(--dow-red);
+    }
+    .agency-cert-icon {
+      width: 40px; height: 40px; background: var(--dow-red);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .agency-cert-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .agency-cert-desc  { font-size: 12px; font-weight: 300; color: var(--text3); }
+
+    /* ── 제품 카테고리 탭 ── */
+    .prod-tabs {
+      display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 48px;
+    }
+    .prod-tab {
+      padding: 14px 28px; font-size: 14px; font-weight: 500;
+      color: var(--text3); border-bottom: 2px solid transparent;
+      margin-bottom: -2px; cursor: pointer; transition: color .2s, border-color .2s;
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: inherit;
+    }
+    .prod-tab:hover { color: var(--text); }
+    .prod-tab.active { color: var(--dow-red); border-bottom-color: var(--dow-red); font-weight: 600; }
+
+    .prod-panel { display: none; }
+    .prod-panel.active { display: block; }
+
+    /* ── 제품 카드 그리드 ── */
+    .product-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .prod-card {
+      background: var(--bg); padding: 32px 28px;
+      border-top: 3px solid transparent;
+      transition: background .2s, border-color .3s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .prod-card:hover { background: #f0f0f0; border-top-color: var(--dow-red); transform: translateY(-3px); }
+    .prod-card-brand {
+      font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--dow-red); margin-bottom: 8px;
+    }
+    .prod-card-name {
+      font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: -0.3px;
+    }
+    .prod-card-sub {
+      font-size: 11px; color: var(--text4); margin-bottom: 14px; letter-spacing: 0.3px;
+    }
+    .prod-card-desc {
+      font-size: 12px; font-weight: 300; color: var(--text3); line-height: 1.75;
+      flex: 1; margin-bottom: 16px;
+    }
+    .prod-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .prod-tag {
+      font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text4); border: 1px solid var(--border2); padding: 3px 8px;
+      background: white;
+    }
+    .prod-card-inquiry {
+      font-size: 12px; font-weight: 600; color: var(--dow-red);
+      display: flex; align-items: center; gap: 6px;
+      opacity: 0; transition: opacity .2s;
+    }
+    .prod-card:hover .prod-card-inquiry { opacity: 1; }
+
+    /* ── 대표 제품 (Featured) ── */
+    .featured-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 48px;
+    }
+    .feat-card {
+      background: white; padding: 40px 32px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--dow-red);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .feat-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-4px); }
+    .feat-badge {
+      display: inline-block;
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--dow-red); color: white; padding: 3px 10px; margin-bottom: 16px;
+    }
+    .feat-brand { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--dow-red); margin-bottom: 8px; }
+    .feat-name { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: -0.3px; }
+    .feat-sub  { font-size: 12px; color: var(--text4); margin-bottom: 16px; }
+    .feat-desc { font-size: 13px; font-weight: 300; color: var(--text3); line-height: 1.85; margin-bottom: 20px; }
+    .feat-specs { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
+    .feat-spec {
+      display: flex; gap: 0; font-size: 12px;
+      border-bottom: 1px solid var(--border); padding: 8px 0;
+    }
+    .feat-spec-label { width: 100px; font-weight: 600; color: var(--text2); flex-shrink: 0; }
+    .feat-spec-val   { font-weight: 300; color: var(--text3); }
+    .feat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .feat-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text4); border: 1px solid var(--border2); padding: 4px 10px;
+    }
+    .btn-inquiry {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--dow-red); color: white;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 12px 24px; transition: background .2s;
+    }
+    .btn-inquiry:hover { background: #a00000; }
+
+    /* ── 제품군 전체 목록 ── */
+    .prod-list { display: flex; flex-direction: column; gap: 2px; }
+    .prod-list-item {
+      background: var(--bg); padding: 24px 32px;
+      display: grid; grid-template-columns: 200px 1fr auto;
+      gap: 32px; align-items: center;
+      border-left: 3px solid transparent; transition: border-color .2s, background .2s;
+    }
+    .prod-list-item:hover { border-left-color: var(--dow-red); background: #f0f0f0; }
+    .pli-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .pli-brand { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--dow-red); margin-bottom: 4px; }
+    .pli-desc { font-size: 13px; font-weight: 300; color: var(--text3); line-height: 1.7; }
+    .pli-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pli-tag { font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text4); border: 1px solid var(--border2); padding: 2px 8px; }
+
+    /* ── CTA ── */
+    .dow-cta { background: linear-gradient(135deg, #1a0000 0%, #2e0000 100%); padding: 64px 0; }
+    .dow-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .dow-cta h3 { font-family: 'Bebas Neue'; font-size: 44px; letter-spacing: 3px; color: white; margin-bottom: 8px; }
+    .dow-cta p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.5); }
+    .btn-cta-dow { display: inline-flex; align-items: center; gap: 10px; background: var(--dow-red); color: white; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 16px 36px; transition: background .2s, transform .15s; }
+    .btn-cta-dow:hover { background: #a00000; transform: translateY(-2px); }
+    .btn-cta-dow-out { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid rgba(204,0,0,0.5); color: #ff8080; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px; transition: border-color .2s; }
+    .btn-cta-dow-out:hover { border-color: #ff4444; color: white; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 1024px) {
+      .agency-grid { grid-template-columns: 1fr; gap: 48px; }
+      .product-cards { grid-template-columns: repeat(2, 1fr); }
+      .featured-grid { grid-template-columns: 1fr; }
+      .prod-list-item { grid-template-columns: 1fr; gap: 12px; }
+    }
+    @media (max-width: 768px) {
+      .product-cards { grid-template-columns: 1fr; }
+      .prod-tabs { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ══ HERO ══ -->
+<section class="dow-hero">
+  <div class="inner">
+    <div class="breadcrumb" style="margin-bottom:24px;">
+      <a href="../../index.html">HOME</a><span>›</span>
+      <a href="pcarmall.html">브랜드</a><span>›</span>
+      <span class="current">DOW 코리아 대리점</span>
+    </div>
+    <div class="dow-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Official Authorized Distributor
+    </div>
+    <h1 class="dow-hero-title">
+      <span class="red">DOW</span> 코리아<br>공식 대리점
+    </h1>
+    <p class="dow-hero-sub">
+      피카몰은 Dow Inc.의 공식 대리점으로서 DOWSIL™ 실리콘 제품군을 포함한<br>
+      Dow의 건설·산업용 케미컬 제품을 국내에 공급합니다.
+    </p>
+    <div class="dow-hero-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Dow Inc. 공식 인증 대리점 · 정품 보증 · 기술 지원 제공
+    </div>
+  </div>
+</section>
+
+<!-- SUB NAV -->
+<div class="sub-nav">
+  <div class="inner">
+    <ul class="sub-nav-list">
+      <li><a href="pcarmall.html">피카몰</a></li>
+      <li><a href="lista.html">LISTA 브랜드 소개</a></li>
+      <li><a href="lista-product.html">LISTA 제품 라인업</a></li>
+      <li><a href="lista-lab.html">리스타 연구소</a></li>
+      <li><a href="lista-analysis.html">오일 분석 서비스</a></li>
+      <li><a href="lista-partners.html">오프라인 파트너</a></li>
+      <li class="active"><a href="dow.html">DOW 코리아 대리점</a></li>
+      <li><a href="circuit.html">서킷스토리 아카데미</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ 대리점 소개 ══ -->
+<section class="sec-white">
+  <div class="inner">
+    <div class="agency-grid">
+      <div class="agency-text">
+        <p class="sec-label">About Distributorship</p>
+        <h3>피카몰 ×<br><span>DOW</span> 코리아</h3>
+        <p>
+          피카몰은 Dow Inc.의 공식 인증 대리점으로서 DOWSIL™ 브랜드를 포함한 Dow의 건설·산업용 실리콘 케미컬 제품을 국내 시장에 공급합니다. 정품 제품 공급, 기술 지원, 신속한 납품 서비스를 제공합니다.
+        </p>
+        <p>
+          Dow의 DOWSIL™ 실리콘 제품군은 건물 외장 유리 실란트, 구조용 접착제, 자동차 부품 접합, 산업용 코팅 등 다양한 분야에서 세계 표준으로 사용되고 있습니다. 피카몰을 통해 Dow 정품 제품을 합리적인 가격에 구매하실 수 있습니다.
+        </p>
+      </div>
+      <div class="agency-certs">
+        <div class="agency-cert fade-in">
+          <div class="agency-cert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="agency-cert-title">Dow Inc. 공식 인증 대리점</div>
+            <div class="agency-cert-desc">Dow Inc.로부터 공식 인증을 받은 국내 공식 대리점입니다. 정품만을 취급합니다.</div>
+          </div>
+        </div>
+        <div class="agency-cert fade-in">
+          <div class="agency-cert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="agency-cert-title">신속한 납품 서비스</div>
+            <div class="agency-cert-desc">재고 보유 제품은 주문 후 1~2 영업일 내 출고. 대량 주문 별도 협의.</div>
+          </div>
+        </div>
+        <div class="agency-cert fade-in">
+          <div class="agency-cert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <div class="agency-cert-title">기술 지원 및 제품 상담</div>
+            <div class="agency-cert-desc">용도별 최적 제품 추천 및 기술 데이터 시트(TDS) 제공. 전문 상담 가능.</div>
+          </div>
+        </div>
+        <div class="agency-cert fade-in">
+          <div class="agency-cert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          </div>
+          <div>
+            <div class="agency-cert-title">B2B 대량 납품 가능</div>
+            <div class="agency-cert-desc">건설사, 시공업체, 제조업체 대상 대량 납품 및 세금계산서 발행.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 대표 제품 3종 ══ -->
+<section class="sec-red-bg">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="sec-label" style="color:var(--dow-red);">Featured Products</p>
+      <h2 class="sec-title">대표 제품</h2>
+      <p class="sec-desc">피카몰이 취급하는 DOW 대표 제품 3종을 소개합니다.</p>
+    </div>
+
+    <div class="featured-grid">
+
+      <!-- DOWSIL 실리콘 실란트 -->
+      <div class="feat-card fade-in">
+        <div class="feat-badge">BEST SELLER</div>
+        <div class="feat-brand">DOWSIL™</div>
+        <h4 class="feat-name">DOWSIL™ 실리콘 실란트</h4>
+        <p class="feat-sub">건설·산업용 실리콘 실란트 시리즈</p>
+        <p class="feat-desc">
+          Dow의 대표 실리콘 실란트 제품군. 건물 외장 유리 접합, 창호 기밀 시공, 욕실·주방 방수, 산업 설비 밀봉 등 다양한 용도로 사용됩니다. 우수한 내후성·내열성·내화학성을 자랑하며, 경화 후 유연성이 뛰어나 진동·충격에 강합니다.
+        </p>
+        <div class="feat-specs">
+          <div class="feat-spec"><span class="feat-spec-label">제품 계열</span><span class="feat-spec-val">DOWSIL™ 795, 791, 999-A, 732 등</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">경화 방식</span><span class="feat-spec-val">1액형 습기 경화 (실온 경화)</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">사용 온도</span><span class="feat-spec-val">-65°C ~ +204°C (경화 후)</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">주요 용도</span><span class="feat-spec-val">구조용 글레이징, 창호, 외장 방수</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">색상</span><span class="feat-spec-val">투명, 블랙, 화이트, 그레이 등</span></div>
+        </div>
+        <div class="feat-tags">
+          <span class="feat-tag">내후성</span>
+          <span class="feat-tag">내열성</span>
+          <span class="feat-tag">구조용</span>
+          <span class="feat-tag">방수</span>
+          <span class="feat-tag">유연성</span>
+        </div>
+        <a href="../contact.html" class="btn-inquiry">
+          제품 문의하기
+          <svg width="12" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 4H13M13 4L10 1M13 4L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+
+      <!-- AT-01 마커 -->
+      <div class="feat-card fade-in">
+        <div class="feat-badge">POPULAR</div>
+        <div class="feat-brand">DOWSIL™</div>
+        <h4 class="feat-name">DOWSIL™ AT-01 마커</h4>
+        <p class="feat-sub">접착 시험용 프라이머 마커</p>
+        <p class="feat-desc">
+          실리콘 실란트 시공 전 접착력을 향상시키기 위한 프라이머 마커 제품. 유리, 알루미늄, 금속, 콘크리트 등 다양한 기재에 실리콘 실란트의 접착력을 극대화합니다. 마커 타입으로 간편하게 도포 가능하며, 시공 현장에서 빠르고 정확한 프라이머 처리가 가능합니다.
+        </p>
+        <div class="feat-specs">
+          <div class="feat-spec"><span class="feat-spec-label">제품명</span><span class="feat-spec-val">DOWSIL™ AT-01 Primer Marker</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">형태</span><span class="feat-spec-val">마커 타입 (간편 도포)</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">적용 기재</span><span class="feat-spec-val">유리, 알루미늄, 금속, 콘크리트, PVC</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">건조 시간</span><span class="feat-spec-val">5~30분 (온도·습도에 따라 상이)</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">주요 용도</span><span class="feat-spec-val">실리콘 실란트 시공 전 프라이머 처리</span></div>
+        </div>
+        <div class="feat-tags">
+          <span class="feat-tag">프라이머</span>
+          <span class="feat-tag">접착력 향상</span>
+          <span class="feat-tag">마커 타입</span>
+          <span class="feat-tag">간편 시공</span>
+        </div>
+        <a href="../contact.html" class="btn-inquiry">
+          제품 문의하기
+          <svg width="12" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 4H13M13 4L10 1M13 4L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+
+      <!-- 다이아몬드락 -->
+      <div class="feat-card fade-in">
+        <div class="feat-badge">PREMIUM</div>
+        <div class="feat-brand">DOWSIL™</div>
+        <h4 class="feat-name">DOWSIL™ 다이아몬드락</h4>
+        <p class="feat-sub">고강도 구조용 접착 실란트</p>
+        <p class="feat-desc">
+          다이아몬드락(Diamond Lock)은 Dow의 고강도 구조용 실리콘 접착 실란트입니다. 일반 실리콘 대비 월등히 높은 인장강도와 전단강도를 자랑하며, 대형 유리 패널, 커튼월, 외장 클래딩 등 구조적 하중이 요구되는 고층 건물 시공에 적합합니다.
+        </p>
+        <div class="feat-specs">
+          <div class="feat-spec"><span class="feat-spec-label">제품 특성</span><span class="feat-spec-val">고강도 구조용 실리콘 실란트</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">인장강도</span><span class="feat-spec-val">일반 실리콘 대비 2배 이상</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">내구성</span><span class="feat-spec-val">자외선·오존·극한 온도 저항</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">주요 용도</span><span class="feat-spec-val">커튼월, 대형 유리 패널, 고층 외장</span></div>
+          <div class="feat-spec"><span class="feat-spec-label">인증</span><span class="feat-spec-val">ETAG 002, ASTM C1184 등 국제 인증</span></div>
+        </div>
+        <div class="feat-tags">
+          <span class="feat-tag">고강도</span>
+          <span class="feat-tag">구조용</span>
+          <span class="feat-tag">커튼월</span>
+          <span class="feat-tag">고층 건물</span>
+          <span class="feat-tag">국제 인증</span>
+        </div>
+        <a href="../contact.html" class="btn-inquiry">
+          제품 문의하기
+          <svg width="12" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 4H13M13 4L10 1M13 4L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ 전체 제품군 탭 ══ -->
+<section class="sec-white">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="sec-label">Product Lineup</p>
+      <h2 class="sec-title">전체 취급 제품군</h2>
+      <p class="sec-desc">피카몰이 취급하는 Dow DOWSIL™ 제품 전체 라인업</p>
+    </div>
+
+    <div class="prod-tabs">
+      <button class="prod-tab active" data-panel="sealant">실리콘 실란트</button>
+      <button class="prod-tab" data-panel="adhesive">구조용 접착제</button>
+      <button class="prod-tab" data-panel="primer">프라이머</button>
+      <button class="prod-tab" data-panel="coating">코팅·기타</button>
+    </div>
+
+    <!-- 실리콘 실란트 -->
+    <div class="prod-panel active" id="panel-sealant">
+      <div class="product-cards">
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 795</div>
+          <div class="prod-card-sub">실리콘 빌딩 실란트</div>
+          <p class="prod-card-desc">건물 외장 유리 및 금속 패널 접합용 고성능 실리콘 실란트. 우수한 내후성과 자외선 저항성. 구조용 글레이징 및 기밀 시공에 적합.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">외장용</span><span class="prod-tag">내후성</span><span class="prod-tag">글레이징</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 791</div>
+          <div class="prod-card-sub">실리콘 웨더실링 실란트</div>
+          <p class="prod-card-desc">창호 주변 기밀 및 방수 시공용. 알루미늄, 유리, 콘크리트, 석재 등 다양한 기재에 우수한 접착력. 1액형 습기 경화.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">창호</span><span class="prod-tag">방수</span><span class="prod-tag">기밀</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 999-A</div>
+          <div class="prod-card-sub">실리콘 실란트 (산성 경화)</div>
+          <p class="prod-card-desc">욕실, 주방, 위생 설비 주변 방수 및 밀봉용. 항균 기능 포함 제품 라인업. 빠른 경화 속도로 시공 효율 향상.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">욕실</span><span class="prod-tag">항균</span><span class="prod-tag">방수</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 732</div>
+          <div class="prod-card-sub">다목적 실리콘 실란트</div>
+          <p class="prod-card-desc">범용 다목적 실리콘 실란트. 전기·전자 부품 밀봉, 산업 설비 접합, 일반 건설 용도. 넓은 온도 범위(-65°C~+204°C)에서 사용 가능.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">범용</span><span class="prod-tag">산업용</span><span class="prod-tag">전기전자</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 335 부틸 실란트</div>
+          <div class="prod-card-sub">단열 유리용 1차 실란트</div>
+          <p class="prod-card-desc">단열 유리(IG) 제조용 1차 부틸 실란트. 우수한 균일 색상과 미학. 내온성 향상. 상업용 건물 단열 유리 가장자리 밀봉에 사용.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">단열유리</span><span class="prod-tag">부틸</span><span class="prod-tag">IG 제조</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 다이아몬드락</div>
+          <div class="prod-card-sub">고강도 구조용 실란트</div>
+          <p class="prod-card-desc">고강도 구조용 실리콘 실란트. 커튼월, 대형 유리 패널, 고층 외장 시공 전용. 일반 실리콘 대비 2배 이상의 인장강도. ETAG 002 인증.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">고강도</span><span class="prod-tag">커튼월</span><span class="prod-tag">ETAG 002</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 구조용 접착제 -->
+    <div class="prod-panel" id="panel-adhesive">
+      <div class="product-cards">
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 993</div>
+          <div class="prod-card-sub">구조용 실리콘 접착제</div>
+          <p class="prod-card-desc">구조용 글레이징 시스템 전용 2액형 실리콘 접착제. 높은 모듈러스와 강도로 대형 유리 패널 구조 접합에 적합. 세계 주요 고층 빌딩 시공에 사용.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">2액형</span><span class="prod-tag">구조용</span><span class="prod-tag">고강도</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 983</div>
+          <div class="prod-card-sub">구조용 글레이징 실란트</div>
+          <p class="prod-card-desc">2액형 구조용 실리콘 글레이징 실란트. 빠른 경화 속도로 생산성 향상. 커튼월 및 유리 외장 시스템의 구조 접합에 사용.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">2액형</span><span class="prod-tag">빠른 경화</span><span class="prod-tag">커튼월</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 895</div>
+          <div class="prod-card-sub">실리콘 접착 실란트</div>
+          <p class="prod-card-desc">고성능 1액형 실리콘 접착 실란트. 금속, 유리, 콘크리트 등 다양한 기재에 우수한 접착력. 건물 외장 패널 접합 및 방수 시공에 적합.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">1액형</span><span class="prod-tag">다기재</span><span class="prod-tag">외장 패널</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 프라이머 -->
+    <div class="prod-panel" id="panel-primer">
+      <div class="product-cards">
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ AT-01 마커</div>
+          <div class="prod-card-sub">접착 프라이머 마커</div>
+          <p class="prod-card-desc">실리콘 실란트 시공 전 접착력 향상을 위한 프라이머 마커. 마커 타입으로 간편 도포. 유리, 알루미늄, 금속, 콘크리트, PVC 등 다양한 기재에 적용 가능.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">마커 타입</span><span class="prod-tag">간편 도포</span><span class="prod-tag">접착력 향상</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ P5200</div>
+          <div class="prod-card-sub">접착 프라이머</div>
+          <p class="prod-card-desc">다양한 기재에 실리콘 실란트의 접착력을 향상시키는 프라이머. 유리, 금속, 콘크리트, 석재 등에 적용. 브러시 또는 스폰지로 도포.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">범용 프라이머</span><span class="prod-tag">다기재</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 1200 OS</div>
+          <div class="prod-card-sub">표면 처리제</div>
+          <p class="prod-card-desc">실리콘 접착 및 코팅 전 표면 처리용 프라이머. 금속, 유리, 플라스틱 표면의 실리콘 접착력을 크게 향상. 전기·전자 산업에서도 광범위하게 사용.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">표면 처리</span><span class="prod-tag">전기전자</span><span class="prod-tag">접착력 향상</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 코팅·기타 -->
+    <div class="prod-panel" id="panel-coating">
+      <div class="product-cards">
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 3-4150</div>
+          <div class="prod-card-sub">실리콘 보호 코팅</div>
+          <p class="prod-card-desc">전기·전자 부품 보호용 실리콘 컨포멀 코팅. 습기, 먼지, 화학물질로부터 회로 보호. 투명하고 유연한 코팅막 형성.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">컨포멀 코팅</span><span class="prod-tag">전기전자</span><span class="prod-tag">방습</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ SE 9186</div>
+          <div class="prod-card-sub">실리콘 봉지재</div>
+          <p class="prod-card-desc">LED, 광전자 소자 봉지용 실리콘 소재. 높은 광투과율과 우수한 내열성. 자동차 조명, 산업용 LED 모듈에 적합.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">LED 봉지</span><span class="prod-tag">고투과율</span><span class="prod-tag">자동차 조명</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+        <div class="prod-card fade-in">
+          <div class="prod-card-brand">DOWSIL™</div>
+          <div class="prod-card-name">DOWSIL™ 클리너</div>
+          <div class="prod-card-sub">실리콘 전용 세정제</div>
+          <p class="prod-card-desc">실리콘 실란트 시공 전 기재 표면 세정용 클리너. 유분, 먼지, 이물질 제거로 접착력 극대화. 실리콘 시공의 필수 전처리 제품.</p>
+          <div class="prod-card-tags">
+            <span class="prod-tag">전처리</span><span class="prod-tag">세정</span><span class="prod-tag">접착력 향상</span>
+          </div>
+          <div class="prod-card-inquiry">문의하기 →</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 적용 분야 ══ -->
+<section class="sec-light">
+  <div class="inner">
+    <div class="sec-head">
+      <p class="sec-label">Applications</p>
+      <h2 class="sec-title">주요 적용 분야</h2>
+      <p class="sec-desc">DOWSIL™ 제품이 사용되는 대표적인 적용 분야</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+      <div class="fade-in" style="background:white;padding:32px 24px;border-top:3px solid var(--dow-red);">
+        <div style="font-size:32px;margin-bottom:14px;">🏢</div>
+        <h5 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">건물 외장 · 커튼월</h5>
+        <p style="font-size:12px;font-weight:300;color:var(--text3);line-height:1.7;">고층 빌딩 커튼월, 유리 외장, 금속 패널 접합. 세계 20대 고층 빌딩 중 70%에 Dow 기술 적용.</p>
+      </div>
+      <div class="fade-in" style="background:white;padding:32px 24px;border-top:3px solid var(--dow-red);">
+        <div style="font-size:32px;margin-bottom:14px;">🪟</div>
+        <h5 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">창호 · 단열 유리</h5>
+        <p style="font-size:12px;font-weight:300;color:var(--text3);line-height:1.7;">창호 기밀 시공, 단열 유리(IG) 제조, 상업용 유리 구조 접합. 에너지 효율 향상에 기여.</p>
+      </div>
+      <div class="fade-in" style="background:white;padding:32px 24px;border-top:3px solid var(--dow-red);">
+        <div style="font-size:32px;margin-bottom:14px;">🏭</div>
+        <h5 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">산업 설비 · 제조</h5>
+        <p style="font-size:12px;font-weight:300;color:var(--text3);line-height:1.7;">산업 설비 밀봉, 전기·전자 부품 보호, 자동차 부품 접합. 극한 환경에서도 안정적인 성능.</p>
+      </div>
+      <div class="fade-in" style="background:white;padding:32px 24px;border-top:3px solid var(--dow-red);">
+        <div style="font-size:32px;margin-bottom:14px;">🚿</div>
+        <h5 style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">욕실 · 주방 방수</h5>
+        <p style="font-size:12px;font-weight:300;color:var(--text3);line-height:1.7;">욕실, 주방, 위생 설비 주변 방수 및 밀봉. 항균 기능 포함 제품으로 위생적인 환경 유지.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="dow-cta">
+  <div class="inner">
+    <div class="dow-cta-inner">
+      <div>
+        <h3>DOW 제품 구매 · 납품 문의</h3>
+        <p>제품 선택부터 기술 지원, 대량 납품까지 피카몰이 도와드립니다.<br>TEL: 02-6212-9900 · E-MAIL: lista@pcarmall.com</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../contact.html" class="btn-cta-dow">
+          제품 문의하기
+          <svg width="14" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="../b2b.html" class="btn-cta-dow-out">B2B 대량 납품</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="../../assets/js/include.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script>
+  // 제품 탭 기능
+  document.querySelectorAll('.prod-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.prod-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.prod-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const panel = document.getElementById('panel-' + tab.dataset.panel);
+      if (panel) panel.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* =========================================
+   PCARMALL GROUP — Sub Page CSS
+   ========================================= */
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+  padding: 64px 0 52px;
+  color: white;
+}
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: rgba(255,255,255,0.45); transition: color .2s; }
+.breadcrumb a:hover { color: rgba(255,255,255,0.8); }
+.breadcrumb .current { color: rgba(255,255,255,0.8); }
+.page-title {
+  font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+  letter-spacing: -0.5px; margin-bottom: 12px;
+}
+.page-desc {
+  font-size: 15px; font-weight: 300;
+  color: rgba(255,255,255,0.55); line-height: 1.7;
+}
+
+/* ─── SUB NAV ─── */
+.sub-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: calc(var(--util-h) + var(--header-h)); z-index: 100;
+}
+.sub-nav-list {
+  display: flex; gap: 0;
+}
+.sub-nav-list li a {
+  display: block;
+  padding: 16px 24px;
+  font-size: 14px; font-weight: 400;
+  color: var(--text3);
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.sub-nav-list li a:hover { color: var(--text); }
+.sub-nav-list li.active a {
+  color: var(--red); font-weight: 600;
+  border-bottom-color: var(--red);
+}
+
+/* ─── SUB CONTENT ─── */
+.sub-content {
+  padding: 72px 0 100px;
+  background: var(--white);
+}
+.content-section {
+  margin-bottom: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--border);
+}
+.content-section:last-child {
+  border-bottom: none; margin-bottom: 0; padding-bottom: 0;
+}
+.cs-head { margin-bottom: 36px; }
+.cs-title {
+  font-size: clamp(22px, 2.5vw, 30px); font-weight: 700;
+  color: var(--text); letter-spacing: -0.5px;
+  margin-top: 8px;
+}
+
+/* ─── OVERVIEW ─── */
+.overview-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+}
+.overview-text p {
+  font-size: 15px; font-weight: 300;
+  color: var(--text3); line-height: 1.9;
+  margin-bottom: 16px;
+}
+.overview-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+}
+.ov-stat {
+  background: var(--bg);
+  padding: 32px 28px; text-align: center;
+}
+.ov-stat strong {
+  display: block;
+  font-family: 'Bebas Neue'; font-size: 48px; letter-spacing: 2px;
+  color: var(--text); line-height: 1; margin-bottom: 6px;
+}
+.ov-stat strong em { font-style: normal; font-size: 32px; color: var(--red); }
+.ov-stat span {
+  font-size: 12px; font-weight: 500;
+  color: var(--text4); letter-spacing: 0.5px;
+}
+
+/* ─── BRAND OVERVIEW GRID ─── */
+.brand-overview-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+}
+.bov-card {
+  background: var(--bg);
+  padding: 32px 28px;
+  border-top: 3px solid var(--border);
+  transition: background .2s, transform .2s;
+  display: flex; flex-direction: column;
+}
+.bov-card:hover { background: var(--bg2); transform: translateY(-3px); }
+.bov-num {
+  font-family: 'Bebas Neue'; font-size: 13px; letter-spacing: 3px;
+  color: var(--text4); margin-bottom: 12px;
+}
+.bov-card h4 {
+  font-size: 20px; font-weight: 700; color: var(--text);
+  margin-bottom: 4px; letter-spacing: -0.3px;
+}
+.bov-cat {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text4); margin-bottom: 12px;
+}
+.bov-card > p {
+  font-size: 13px; font-weight: 300;
+  color: var(--text3); line-height: 1.7;
+  flex: 1; margin-bottom: 20px;
+}
+.bov-link {
+  font-size: 12px; font-weight: 600;
+  color: var(--text4); transition: color .2s;
+}
+.bov-card:hover .bov-link { color: var(--red); }
+
+/* ─── INFO TABLE ─── */
+.info-table {
+  width: 100%; border-collapse: collapse;
+}
+.info-table th, .info-table td {
+  padding: 16px 20px;
+  font-size: 14px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.info-table th {
+  width: 160px; font-weight: 600;
+  color: var(--text2); background: var(--bg);
+  white-space: nowrap;
+}
+.info-table td { color: var(--text3); font-weight: 300; }
+.info-table tr:first-child th,
+.info-table tr:first-child td { border-top: 2px solid var(--text); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .brand-overview-grid { grid-template-columns: repeat(2, 1fr); }
+  .overview-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .sub-nav { top: var(--header-h); }
+  .sub-nav-list { overflow-x: auto; }
+  .brand-overview-grid { grid-template-columns: 1fr 1fr; }
+  .info-table th { width: 100px; }
+}
+@media (max-width: 480px) {
+  .brand-overview-grid { grid-template-columns: 1fr; }
+  .overview-stats { grid-template-columns: 1fr 1fr; }
+}

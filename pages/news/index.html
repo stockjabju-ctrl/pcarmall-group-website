@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>뉴스룸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/sub.css">
+  <style>
+    .news-filter {
+      display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      font-size: 13px; font-weight: 500;
+      color: var(--text3);
+      border: 1px solid var(--border2);
+      background: var(--white);
+      transition: all .2s; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--red); color: white; border-color: var(--red);
+    }
+    .news-article-list {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .news-article {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 32px; align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .news-article:first-child { border-top: 2px solid var(--text); }
+    .news-article:hover { background: var(--bg); padding-left: 12px; padding-right: 12px; margin: 0 -12px; }
+    .na-date { font-size: 13px; color: var(--text4); font-weight: 400; padding-top: 2px; }
+    .na-body {}
+    .na-cats { display: flex; gap: 6px; margin-bottom: 8px; }
+    .na-cat {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      background: var(--red); color: white;
+      padding: 2px 8px;
+    }
+    .na-cat.blue { background: var(--blue); }
+    .na-cat.gold { background: var(--gold); }
+    .na-cat.orange { background: var(--orange); }
+    .na-title {
+      font-size: 16px; font-weight: 600;
+      color: var(--text); margin-bottom: 8px;
+      letter-spacing: -0.3px; line-height: 1.4;
+      transition: color .2s;
+    }
+    .news-article:hover .na-title { color: var(--red); }
+    .na-desc {
+      font-size: 13px; font-weight: 300;
+      color: var(--text3); line-height: 1.6;
+    }
+    .news-pagination {
+      display: flex; justify-content: center; align-items: center;
+      gap: 4px; margin-top: 48px;
+    }
+    .pg-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 500;
+      color: var(--text3); border: 1px solid var(--border);
+      transition: all .2s; cursor: pointer;
+    }
+    .pg-btn.active { background: var(--red); color: white; border-color: var(--red); }
+    .pg-btn:hover:not(.active) { border-color: var(--text2); color: var(--text); }
+  </style>
+</head>
+<body>
+
+<div class="util-bar">
+  <div class="inner">
+    <ul class="util-left"><li><a href="../sitemap.html">사이트맵</a></li><li><a href="../contact.html">문의하기</a></li><li><a href="../b2b.html">B2B 납품</a></li></ul>
+    <ul class="util-right"><li><a href="https://www.instagram.com/pcarmall_official/" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/c/pcarmall" target="_blank">YouTube</a></li><li class="divider"></li><li><a href="https://pcarmall.com" target="_blank" class="util-shop">쇼핑몰 바로가기 →</a></li></ul>
+  </div>
+</div>
+
+<header id="header">
+  <div class="header-inner inner">
+    <h1 class="logo"><a href="../../index.html"><span class="logo-mark">PC</span><span class="logo-text">PICA<em>MALL</em></span></a></h1>
+    <nav id="gnb">
+      <ul class="gnb-list">
+        <li class="gnb-item has-sub"><a href="../company/overview.html" class="gnb-link">그룹 소개</a></li>
+        <li class="gnb-item has-sub"><a href="../brand/pcarmall.html" class="gnb-link">브랜드</a></li>
+        <li class="gnb-item has-sub"><a href="../product/index.html" class="gnb-link">제품 정보</a></li>
+        <li class="gnb-item has-sub"><a href="../knowledge/index.html" class="gnb-link">윤활유 지식</a></li>
+        <li class="gnb-item has-sub active"><a href="index.html" class="gnb-link">뉴스룸</a></li>
+        <li class="gnb-item"><a href="../b2b.html" class="gnb-link gnb-cta">B2B 납품</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools"><button class="btn-search" id="btnSearch" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></div>
+  </div>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);">
+  <div class="inner">
+    <div class="breadcrumb"><a href="../../index.html">HOME</a><span>›</span><span class="current">뉴스룸</span></div>
+    <h2 class="page-title">뉴스룸</h2>
+    <p class="page-desc">피카몰의 다양한 소식을 전달합니다.</p>
+  </div>
+</section>
+
+<div class="sub-nav">
+  <div class="inner">
+    <ul class="sub-nav-list">
+      <li class="active"><a href="index.html">그룹 소식</a></li>
+      <li><a href="press.html">보도자료</a></li>
+      <li><a href="notice.html">공지사항</a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="sub-content">
+  <div class="inner">
+    <div class="news-filter">
+      <button class="filter-btn active">전체</button>
+      <button class="filter-btn">브랜드</button>
+      <button class="filter-btn">제품</button>
+      <button class="filter-btn">파트너십</button>
+      <button class="filter-btn">아카데미</button>
+      <button class="filter-btn">수상</button>
+    </div>
+
+    <div class="news-article-list">
+      <a href="#" class="news-article">
+        <div class="na-date">2025.06.15</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat orange">브랜드</span></div>
+          <h4 class="na-title">리스타 모토로켓 10W-40 MA2 바이크 전용 엔진오일 공식 출시</h4>
+          <p class="na-desc">mPAO 베이스의 최상급 퍼포먼스 바이크용 엔진오일 리스타 모토로켓이 출시됐습니다. JASO MA2 규격 대응으로 습식 클러치 장착 바이크에 최적화된 제품입니다.</p>
+        </div>
+      </a>
+      <a href="#" class="news-article">
+        <div class="na-date">2025.04.20</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat gold">파트너십</span></div>
+          <h4 class="na-title">피카몰, Dow Inc.와 자동차 케미컬 분야 전략적 파트너십 체결</h4>
+          <p class="na-desc">세계 최고 소재과학 기업 Dow Inc.와의 전략적 파트너십을 통해 첨단 화학 소재 기술력을 자동차 케미컬 제품에 적용, 국내 시장에서 차별화된 고성능 솔루션을 제공합니다.</p>
+        </div>
+      </a>
+      <a href="#" class="news-article">
+        <div class="na-date">2025.03.10</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat blue">제품</span></div>
+          <h4 class="na-title">리스타 메탈로센 5W-20 FE 신규 출시 — 하이브리드 차량 최적화</h4>
+          <p class="na-desc">BMW LL-01 FE, BMW LL-14 FE+, STJLR 03.5004 등 최신 규격을 충족하는 하이브리드 차량 전용 엔진오일이 출시됐습니다.</p>
+        </div>
+      </a>
+      <a href="#" class="news-article">
+        <div class="na-date">2025.01.22</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat">수상</span></div>
+          <h4 class="na-title">피카몰, 2024 소비자 만족 브랜드 차량용품 부문 선정</h4>
+          <p class="na-desc">15년간 쌓아온 차량용품 전문 쇼핑몰로서의 신뢰와 고객 만족도가 인정받아 소비자 만족 브랜드 차량용품 부문에 선정됐습니다.</p>
+        </div>
+      </a>
+      <a href="#" class="news-article">
+        <div class="na-date">2024.12.05</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat orange">아카데미</span></div>
+          <h4 class="na-title">서킷스토리 아카데미 2025년 상반기 드라이빙 교육 참가자 모집</h4>
+          <p class="na-desc">서킷 입문 과정부터 스포츠 드라이빙, 레이스 준비 과정까지 2025년 상반기 교육 프로그램 참가자를 모집합니다.</p>
+        </div>
+      </a>
+      <a href="#" class="news-article">
+        <div class="na-date">2024.10.15</div>
+        <div class="na-body">
+          <div class="na-cats"><span class="na-cat blue">제품</span></div>
+          <h4 class="na-title">리스타 메탈로센 C3/C4 시리즈 출시 — 유럽형 디젤 엔진 전용</h4>
+          <p class="na-desc">DPF에 미치는 영향을 최소화하여 르노, 유럽형 승용 디젤 엔진부터 고성능·고배기량 디젤 엔진까지 최적의 엔진 보호 성능을 제공하는 신제품이 출시됐습니다.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="news-pagination">
+      <button class="pg-btn">‹</button>
+      <button class="pg-btn active">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <button class="pg-btn">›</button>
+    </div>
+  </div>
+</main>
+
+<footer id="footer">
+  <div class="footer-top"><div class="inner"><div class="footer-nav-wrap">
+    <div class="fnav-col"><strong>그룹 소개</strong><ul><li><a href="../company/overview.html">그룹 개요</a></li><li><a href="../company/history.html">연혁</a></li></ul></div>
+    <div class="fnav-col"><strong>브랜드</strong><ul><li><a href="../brand/pcarmall.html">피카몰</a></li><li><a href="../brand/lista.html">LISTA</a></li><li><a href="../brand/dow.html">DOW</a></li></ul></div>
+    <div class="fnav-col"><strong>뉴스룸</strong><ul><li><a href="index.html">그룹 소식</a></li><li><a href="press.html">보도자료</a></li><li><a href="notice.html">공지사항</a></li></ul></div>
+    <div class="fnav-col"><strong>고객지원</strong><ul><li><a href="../support/faq.html">FAQ</a></li><li><a href="../contact.html">문의하기</a></li><li><a href="../b2b.html">B2B 납품</a></li></ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="inner"><div class="footer-bottom-inner">
+    <div class="footer-info">
+      <div class="footer-logo-wrap"><span class="footer-logo-mark">PC</span><span class="footer-logo-text">PICAMALL</span></div>
+      <address><span>서울특별시 중랑구 신내로12길 27 (신내동)</span><span>TEL: 02-6212-9900</span><span>E-MAIL: lista@pcarmall.com</span></address>
+      <p class="copyright">© 2025 피카몰. All Rights Reserved.</p>
+    </div>
+    <div class="footer-right">
+      <ul class="footer-policy"><li><a href="#">개인정보처리방침</a></li><li><a href="#">이용약관</a></li></ul>
+      <div class="footer-sns">
+        <a href="https://www.instagram.com/pcarmall_official/" target="_blank" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.youtube.com/c/pcarmall" target="_blank" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+      </div>
+    </div>
+  </div></div></div>
+</footer>
+
+<button class="btn-top" id="btnTop" aria-label="맨 위로"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
